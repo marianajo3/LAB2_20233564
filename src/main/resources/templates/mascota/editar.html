@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Mascota</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-light bg-light">
+    <div class="container">
+        <a class="navbar-brand" href="#">Mascotitas</a>
+        <div class="navbar-nav ms-auto">
+            <a class="nav-link active" th:href="@{/mascota/lista}">Mascotas</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container mt-4">
+    <h1 class="text-center mb-4">Editar Mascota</h1>
+
+    <form th:action="@{/mascota/guardar}" th:object="${mascota}" method="post">
+        <input type="hidden" th:field="*{id}">
+
+        <div class="mb-3">
+            <label class="form-label">Nombre</label>
+            <input type="text" class="form-control" th:field="*{nombre}">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Especie</label>
+            <input type="text" class="form-control" th:field="*{especie}">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Raza</label>
+            <input type="text" class="form-control" th:field="*{raza}">
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Edad</label>
+            <input type="number" class="form-control" th:field="*{edad}">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Nombre del Dueño</label>
+            <input type="text" class="form-control" th:field="*{nombre_dueno}">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Telefono</label>
+            <input type="text" class="form-control" th:field="*{telefono}">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Estado</label>
+            <input type="number" class="form-control" th:field="*{estado}">
+        </div>
+
+        <button type="submit" class="btn btn-primary">Guardar</button>
+        <a th:href="@{/mascota/lista}" class="btn btn-danger">Cancelar</a>
+    </form>
+
+
+</div>
+
+</body>
+</html>
