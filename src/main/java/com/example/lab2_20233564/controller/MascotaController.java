@@ -53,7 +53,7 @@ public class MascotaController {
         mascotaRepository.deleteById(id);
         return "redirect:/mascota/lista";
     }
-    
+
 }
 
 
